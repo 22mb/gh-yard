@@ -4,6 +4,21 @@
 
 # gh-yard
 
+> [!WARNING]
+> **gh-yard is no longer maintained and this repository is archived.** The last release continues to work, but it will receive no further updates.
+>
+> Its successor is **[kura](https://github.com/22mb/kura)**, a standalone binary with the same commands that no longer depends on `gh`. To migrate:
+>
+> ```sh
+> brew install 22mb/tap/kura
+> gh extension remove yard
+> git config --global --rename-section yard kura
+> ```
+>
+> Then replace `gh yard` with `kura` in your shell functions and aliases, and rename the `YARD_ROOT` environment variable to `KURA_ROOT` if set (the default root moved from `~/yard` to `~/kura`).
+>
+> As a behavior difference, `kura get` runs plain `git clone` over HTTPS for every host—so GitHub users should run `gh auth setup-git` once—and forks no longer get an `upstream` remote automatically.
+
 A gh extension that picks a repository with fuzzy search and prints its path to stdout. It folds the ghq + fzf workflow into a single binary.
 
 ## Installation

@@ -4,6 +4,21 @@
 
 # gh-yard
 
+> [!WARNING]
+> **gh-yard のメンテナンスは終了し、このリポジトリはアーカイブされました。** 最終リリースは引き続き動作しますが、今後のアップデートはありません。
+>
+> 後継の **[kura](https://github.com/22mb/kura)** は `gh` に依存しない単体バイナリで、同じコマンド体系を備えています。移行するには次のコマンドを実行します。
+>
+> ```sh
+> brew install 22mb/tap/kura
+> gh extension remove yard
+> git config --global --rename-section yard kura
+> ```
+>
+> その後、シェルの関数やエイリアスにある `gh yard` を `kura` に書き換え、環境変数 `YARD_ROOT` を設定している場合は `KURA_ROOT` に変更してください。デフォルトのルートディレクトリは `~/yard` から `~/kura` に変わっています。
+>
+> 動作の違いとして、`kura get` はすべてのホストに対して通常の HTTPS 経由で `git clone` を実行するため、GitHub を利用する場合は一度 `gh auth setup-git` を実行してください。また、フォークのクローン時に `upstream` リモートが自動で追加されなくなりました。
+
 リポジトリをファジー検索で選択し、そのパスを標準出力に書き出す gh 拡張機能です。ghq と fzf を組み合わせたワークフローを単一のバイナリにまとめています。
 
 ## インストール
